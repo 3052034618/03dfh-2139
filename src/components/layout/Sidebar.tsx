@@ -5,7 +5,7 @@ import useGameStore from '../../store/useGameStore';
 
 const Sidebar = () => {
   const location = useLocation();
-  const { currentDate, schedules } = useGameStore();
+  const { currentDate, schedules, dailySettings } = useGameStore();
 
   const navItems = [
     { path: '/', label: '组局看板', icon: Calendar },
@@ -43,7 +43,7 @@ const Sidebar = () => {
         </div>
         <div className="flex items-center gap-2 text-sm text-text-secondary mt-1">
           <Clock className="w-4 h-4 text-neon-purple" />
-          <span>营业中 · 13:00 - 23:00</span>
+          <span>营业中 · {dailySettings.businessStart} - {dailySettings.businessEnd}</span>
         </div>
       </div>
 
